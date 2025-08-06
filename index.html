@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jogo de Basquete - Duelo 2 Times</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-container">
+    <h1>Jogo de Basquete</h1>
+    <div class="scoreboard">
+      <div id="score-blue" class="score team-blue">Time Azul: 0</div>
+      <div id="score-red" class="score team-red">Time Vermelho: 0</div>
+      <div id="turn-indicator">Turno: Time Azul</div>
+      <div id="attempts-left">Tentativas restantes: 10</div>
+    </div>
+    <canvas id="gameCanvas" width="900" height="600" tabindex="0"></canvas>
+    <div class="controls">
+      <button id="btnRestart">Reiniciar Jogo</button>
+    </div>
+    <div id="message" class="message"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
