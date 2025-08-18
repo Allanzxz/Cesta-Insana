@@ -1,0 +1,460 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(180deg, #232526 0%, #314755 100%);
+  overflow: hidden;
+  height: 100vh;
+}
+
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.stadium-background {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+}
+
+.stadium-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 80px;
+  background: radial-gradient(circle at 20% 40%, #fff8 0 40px, transparent 60px),
+    radial-gradient(circle at 80% 40%, #fff8 0 40px, transparent 60px);
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.crowd {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  width: 100vw;
+  height: 40px;
+  background: repeating-linear-gradient(
+    90deg,
+    #e63946 0 10px,
+    #457b9d 10px 20px,
+    #f1faee 20px 30px
+  );
+  opacity: 0.8;
+  z-index: 2;
+}
+
+.bleachers {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  width: 100vw;
+  height: 40px;
+  background: linear-gradient(180deg, #444 60%, #222 100%);
+  z-index: 3;
+}
+
+.court-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 400px;
+  background: linear-gradient(180deg, #f9c784 60%, #e9b44c 100%);
+  border-top-left-radius: 80px;
+  border-top-right-radius: 80px;
+  box-shadow: 0 -10px 40px #222 inset;
+  z-index: 4;
+}
+
+.floor-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 80px;
+  background: radial-gradient(
+    circle at 50% 100%,
+    #0003 0 60px,
+    transparent 80px
+  );
+  z-index: 5;
+}
+
+.scoreboard {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 60px;
+  z-index: 10;
+}
+
+.team-score {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 32px;
+  box-shadow: 0 2px 8px #0003;
+  font-weight: bold;
+  text-align: center;
+  min-width: 160px;
+}
+
+.team-red {
+  color: #e63946;
+}
+
+.team-blue {
+  color: #457b9d;
+}
+
+.score {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 8px 0;
+  text-shadow: 0 2px 8px #e63946;
+}
+
+.team-blue .score {
+  text-shadow: 0 2px 8px #457b9d;
+}
+
+.current-team {
+  position: absolute;
+  top: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 22px;
+  font-weight: bold;
+  z-index: 10;
+  background: #fff9;
+  padding: 8px 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0002;
+}
+
+.basket {
+  position: absolute;
+  right: 120px;
+  top: 120px;
+  width: 120px;
+  height: 80px;
+  z-index: 20;
+}
+
+.basket-support {
+  position: absolute;
+  left: 55px;
+  top: 0;
+  width: 10px;
+  height: 40px;
+  background: linear-gradient(180deg, #aaa 60%, #888 100%);
+  border-radius: 5px;
+  z-index: 0;
+}
+
+.basket-rim {
+  position: absolute;
+  left: 10px;
+  top: 40px;
+  width: 100px;
+  height: 8px;
+  background: #e63946;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #0005;
+  z-index: 2;
+}
+
+.basket-net {
+  position: absolute;
+  left: 30px;
+  top: 48px;
+  width: 60px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    135deg,
+    #fff 0 2px,
+    transparent 2px 8px
+  );
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.ball {
+  position: absolute;
+  left: 150px;
+  top: 400px;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 30% 30%, #e67e22 70%, #b3541a 100%);
+  border-radius: 50%;
+  box-shadow: 0 4px 16px #0005, 0 0 32px 8px #f97316 inset;
+  z-index: 30;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.ball.dragging {
+  filter: brightness(1.2) drop-shadow(0 0 8px #fff);
+  box-shadow: 0 0 24px #e67e22;
+}
+
+.trajectory-line {
+  position: absolute;
+  height: 10px;
+  border-radius: 10px;
+  display: none;
+  z-index: 40;
+  background: linear-gradient(90deg, #22c55e, #eab308, #f97316, #ef4444);
+  box-shadow: 0 0 24px 6px rgba(239, 68, 68, 0.3), 0 0 8px 2px #fff4 inset;
+  opacity: 0.85;
+  transition: background 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.player {
+  position: absolute;
+  left: 80px;
+  bottom: 220px;
+  width: 60px;
+  height: 120px;
+  z-index: 20;
+  transition: opacity 0.3s;
+}
+
+.player.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player-head {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 60% 30%, #ffe0b2 70%, #f9c784 100%);
+  border-radius: 50%;
+  margin: 0 auto;
+  position: relative;
+  top: 0;
+  box-shadow: 0 2px 8px #0002;
+}
+
+.player-body {
+  width: 28px;
+  height: 40px;
+  background: linear-gradient(180deg, #e63946 60%, #b71c1c 100%);
+  border-radius: 14px;
+  margin: 0 auto;
+  position: relative;
+  top: 0;
+}
+
+.player-blue .player-body {
+  background: linear-gradient(180deg, #457b9d 60%, #1e3c72 100%);
+}
+
+.player-arm {
+  width: 12px;
+  height: 32px;
+  background: linear-gradient(180deg, #ffe0b2 60%, #f9c784 100%);
+  border-radius: 8px;
+  position: absolute;
+  top: 48px;
+}
+
+.player-arm.left {
+  left: -14px;
+  transform: rotate(-18deg);
+}
+
+.player-arm.right {
+  right: -14px;
+  transform: rotate(18deg);
+}
+
+.player-leg {
+  width: 10px;
+  height: 36px;
+  background: linear-gradient(180deg, #ffe0b2 60%, #f9c784 100%);
+  border-radius: 6px;
+  position: absolute;
+  bottom: 0;
+}
+
+.player-leg.left {
+  left: 0;
+}
+
+.player-leg.right {
+  right: 0;
+}
+
+.player-shooting {
+  animation: shoot-player 0.8s;
+}
+
+@keyframes shoot-player {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-18px) scaleY(1.1);
+  }
+  60% {
+    transform: translateY(-8px) scaleY(0.95);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Barra de força estilizada */
+.power-meter {
+  position: absolute;
+  left: 50px;
+  bottom: 60px;
+  width: 320px;
+  height: 38px;
+  background: #fff;
+  border-radius: 19px;
+  box-shadow: 0 2px 12px #0003;
+  overflow: visible;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 12px;
+}
+
+.power-label {
+  font-weight: bold;
+  color: #222;
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.power-bar {
+  position: relative;
+  width: 220px;
+  height: 18px;
+  background: linear-gradient(90deg, #e5e7eb 0%, #fff 100%);
+  border-radius: 9px;
+  box-shadow: 0 2px 8px #0002;
+  overflow: hidden;
+}
+
+.power-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    #22c55e 0%,
+    #eab308 40%,
+    #f97316 70%,
+    #ef4444 100%
+  );
+  border-radius: 9px;
+  transition: width 0.2s;
+}
+
+.power-indicator {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 12px;
+  height: 30px;
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px #0002;
+  transition: left 0.2s;
+  pointer-events: none;
+}
+
+.instructions {
+  position: absolute;
+  left: 50px;
+  bottom: 20px;
+  background: #fff9;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 18px;
+  box-shadow: 0 2px 8px #0002;
+  z-index: 100;
+}
+
+.instructions button {
+  margin-top: 8px;
+  padding: 6px 18px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: none;
+  background: #457b9d;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.instructions button:hover {
+  background: #e63946;
+}
+
+.game-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px #0005;
+  padding: 32px 48px;
+  text-align: center;
+  z-index: 200;
+  display: none;
+}
+
+.game-over h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.game-over p {
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+.restart-btn {
+  padding: 12px 32px;
+  font-size: 20px;
+  background: #457b9d;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #0002;
+  transition: background 0.2s;
+}
+
+.restart-btn:hover {
+  background: #e63946;
+}
+
+.bounce-effect {
+  animation: bounce-ball 0.15s;
+}
+
+@keyframes bounce-ball {
+  0% {
+    transform: scaleY(0.7) scaleX(1.2);
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+  }
+}
